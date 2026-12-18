@@ -1,5 +1,5 @@
 apiVersion: v2
-appVersion: v0.1.6
+appVersion: v0.1.7
 name: reports-server
 description: A Giant Swarm app for deploying the Kyverno Reports Server.
 home: https://github.com/giantswarm/reports-server-app
@@ -13,4 +13,4 @@ annotations:
   io.giantswarm.application.team: "shield"
 dependencies:
   - name: reports-server
-    version: 0.1.6
+    version: 0.1.7
