@@ -7,14 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Fixed
-
-- The `helm.sh/chart` label is valid for long chart versions: the 63-character cut trims the whole trailing run of `-`, `.` and `_`.
-
 ### Changed
 
+- Update reports-server to v0.1.7 (upstream chart 0.1.7). The chart drops the pre-delete hook: a leader-elected reconciler now keeps the API services every 10 seconds and gives them an owner reference on the chart's ClusterRole, so they are garbage-collected on uninstall. It adds a headless Service, and its ClusterRole gains `create`, `get` and `update` on `leases` (cluster-wide), access to `openreports.io` reports and `get` on its own ClusterRole, and is no longer aggregated into `edit` and `view`. The reconciler updates the three API services on every run (kyverno/reports-server#359).
 - Allow additional properties for vendored upstream chart values so upstream keys are not rejected by the generated schema.
 - set size limits for emptyDir volumes
+
+### Fixed
+
+- Skip the report migration on start (`config.skipMigration: true`). Every start of v0.1.6 ran it, and with the API services already pointing at reports-server it deleted the stored reports through the other replica; a replica that needed longer for it than the liveness probe allows never came up. v0.1.7 is the first version that accepts the flag. On a first install, reports still in etcd are not migrated: Kyverno's background scan writes its reports again within its scan interval, other producers when they next write.
+- The `helm.sh/chart` label is valid for long chart versions: the 63-character cut trims the whole trailing run of `-`, `.` and `_`.
 
 ## [0.1.3] - 2026-04-21
 

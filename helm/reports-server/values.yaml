@@ -56,6 +56,12 @@ reports-server:  # @schema skipProperties: true; additionalProperties: true
     enabled: false
   config:
     debug: false
+    # The report migration runs on every start and, with the API services already
+    # pointing at reports-server, deletes the stored reports through the other
+    # replica. It is only needed on a first install with reports still in etcd.
+    # Skipped, those stay in etcd: Kyverno's background scan writes its reports
+    # again within its scan interval, other producers when they next write.
+    skipMigration: true
     db:
       # Must match `<postgres.cnpg.clusterName>-app`
       secretName: "reports-server-postgres-app"
